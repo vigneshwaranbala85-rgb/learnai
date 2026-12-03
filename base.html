@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Learn AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">S</span><span>Smart Learn<span class="brand-ai"> AI</span><small>PERSONAL LEARNING PLATFORM</small></span></a>
+  <button class="menu-toggle" onclick="document.body.classList.toggle('menu-open')">☰</button>
+  <nav class="nav">
+    <a href="{{ url_for('home') }}">Overview</a>
+    <a href="{{ url_for('teacher') }}">AI Teacher</a>
+    <a href="{{ url_for('assignments') }}">Assignments</a>
+    {% if nav_user %}
+      <a href="{{ url_for('planner') }}">My Planner</a><a href="{{ url_for('progress') }}">Progress</a>
+      <a href="{{ url_for('attendance') }}">Attendance</a><a href="{{ url_for('notes') }}">Notes</a>
+      <a href="{{ url_for('reports') }}">Reports</a>
+      <form class="inline" method="post" action="{{ url_for('logout') }}"><button class="nav-logout">Sign out</button></form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('register') }}">Get started</a>
+    {% endif %}
+    <a class="admin-link" href="{{ url_for('admin_login') }}">Admin</a>
+  </nav>
+</header>
+<main class="page">
+  {% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}
+    <div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>
+  {% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><span>© {{ today_iso[:4] }} Smart Learn AI</span><span>Learn smarter. Grow every day.</span></footer>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(el=>el.addEventListener('click',e=>{if(!confirm(el.dataset.confirm))e.preventDefault()}));
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}My Reports — Smart Learn AI{% endblock %}{% block content %}
+<div class="page-title"><span class="eyebrow">LEARNING ANALYTICS</span><h1>See how far <em>you've come.</em></h1><p>Review your quiz attempts, viva practice and attendance history.</p></div>
+<section class="panel"><h3>Quiz performance</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Topic</th><th>Score</th><th>Percentage</th></tr></thead><tbody>{% for q in qs %}<tr><td>{{ q.created }}</td><td>{{ q.topic or 'Mixed' }}</td><td>{{ q.score }}/{{ q.total }}</td><td>{{ q.percentage|round|int }}%</td></tr>{% else %}<tr><td colspan="4" class="empty">No quiz attempts yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel section-gap"><h3>Viva practice</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Score</th><th>Percentage</th></tr></thead><tbody>{% for v in vs %}<tr><td>{{ v.created }}</td><td>{{ v.score }}/{{ v.total }}</td><td>{{ v.percentage|round|int }}%</td></tr>{% else %}<tr><td colspan="3" class="empty">No viva attempts yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

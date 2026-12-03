@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Sign in' }} — Smart Learn AI{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="auth-aside"><span class="eyebrow">SMART LEARN AI</span><h1>Your goals.<br><em>Your pace.</em><br>Your future.</h1><p>A calmer, smarter way to manage your learning journey.</p><div class="auth-decoration">✦</div></div>
+<div class="auth-card"><span class="eyebrow">{{ 'GET STARTED' if mode=='register' else 'WELCOME BACK' }}</span><h2>{{ 'Create your account' if mode=='register' else 'Sign in to your space' }}</h2><p class="muted">{{ 'Join Smart Learn AI and start building better study habits.' if mode=='register' else 'Continue where you left off.' }}</p>
+<form method="post" class="form-stack">
+{% if mode=='register' %}<label>Full name<input name="name" required placeholder="Your full name"></label>{% endif %}
+<label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+{% if mode=='register' %}<label>Class / Department <span class="optional">Optional</span><input name="class_name" placeholder="e.g. CSE - III Year"></label>{% endif %}
+<label>Password<input type="password" name="password" required minlength="{{ 8 if mode=='register' else 1 }}" placeholder="{{ 'At least 8 characters' if mode=='register' else 'Your password' }}"></label>
+<button class="btn primary full">{{ 'Create account' if mode=='register' else 'Sign in' }} <b>→</b></button></form>
+<p class="auth-switch">{% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to Smart Learn AI? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p></div></div>{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% block title %}Smart Learn AI — Your learning, elevated{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow"><i></i> YOUR PERSONAL LEARNING SPACE</span>
+    <h1>Make every study<br><em>session count.</em></h1>
+    <p>One intelligent workspace for focused learning, exam preparation, progress tracking and academic success.</p>
+    {% if user %}<div class="hero-actions"><a class="btn primary" href="{{ url_for('planner') }}">Open my workspace <b>→</b></a><a class="btn ghost" href="{{ url_for('quiz') }}">Take a quick quiz</a></div>
+    {% else %}<div class="hero-actions"><a class="btn primary" href="{{ url_for('register') }}">Create free account <b>→</b></a><a class="btn ghost" href="{{ url_for('teacher') }}">Explore AI Teacher</a></div>{% endif %}
+    <div class="hero-trust"><span>✦ Personal study tools</span><span>✦ Progress insights</span><span>✦ Anytime access</span></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="float-card fc-top"><span class="mini-icon purple">✦</span><div><b>Smart recommendations</b><small>Study what matters next</small></div></div>
+    <div class="focus-card"><div class="focus-head"><span>YOUR LEARNING JOURNEY</span><span class="live-dot">● ACTIVE</span></div><div class="focus-number">{{ progress.done or 0 }}<small>/ {{ progress.total or 0 }}</small></div><p>Subjects completed</p><div class="progress-track"><span style="width:{{ ((progress.done or 0)/(progress.total or 1)*100)|round }}%"></span></div><div class="focus-bottom"><span>Keep your momentum</span><b>✦</b></div></div>
+    <div class="float-card fc-bottom"><span class="mini-icon green">✓</span><div><b>Small steps. Big results.</b><small>Your next milestone awaits</small></div></div>
+  </div>
+</section>
+{% if user %}
+<section class="welcome-row"><div><span class="eyebrow">STUDENT WORKSPACE</span><h2>Welcome back, {{ user.name.split(' ')[0] }} 👋</h2><p>Here’s a snapshot of your learning activity.</p></div><a class="text-link" href="{{ url_for('reports') }}">View detailed reports →</a></section>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-icon purple">▣</span><small>QUIZ ATTEMPTS</small><strong>{{ quiz.n }}</strong><span class="stat-foot">Average score {{ quiz.avg|round|int }}%</span></div>
+  <div class="stat-card"><span class="stat-icon blue">✦</span><small>VIVA PRACTICE</small><strong>{{ viva.n }}</strong><span class="stat-foot">Practice makes progress</span></div>
+  <div class="stat-card"><span class="stat-icon green">✓</span><small>SUBJECT PROGRESS</small><strong>{{ progress.done or 0 }}<small class="muted"> / {{ progress.total or 0 }}</small></strong><span class="stat-foot">Completed subjects</span></div>
+  <div class="stat-card"><span class="stat-icon orange">◷</span><small>TODAY'S ATTENDANCE</small><strong>{{ attendance.n }}</strong><span class="stat-foot">Your daily learning record</span></div>
+</div>
+{% else %}
+<div class="stats-grid public-stats"><div class="stat-card"><span class="stat-icon purple">✦</span><small>AI-ASSISTED STUDY</small><strong>Learn</strong><span class="stat-foot">Topic explanations and revision help</span></div><div class="stat-card"><span class="stat-icon blue">▣</span><small>SKILL PRACTICE</small><strong>Practice</strong><span class="stat-foot">Quizzes and viva preparation</span></div><div class="stat-card"><span class="stat-icon green">↗</span><small>PERSONAL GROWTH</small><strong>Improve</strong><span class="stat-foot">Track your learning progress</span></div><div class="stat-card"><span class="stat-icon orange">◎</span><small>ONE WORKSPACE</small><strong>Organise</strong><span class="stat-foot">Plans, notes and assignments</span></div></div>
+{% endif %}
+<section class="section-head"><div><span class="eyebrow">EXPLORE YOUR TOOLS</span><h2>Everything you need to move forward.</h2></div></section>
+<div class="feature-grid">
+<a class="feature-card" href="{{ url_for('teacher') }}"><span class="feature-icon purple">✧</span><h3>AI Teacher</h3><p>Ask questions and explore prepared topic explanations with the offline study assistant.</p><b>Start learning →</b></a>
+<a class="feature-card" href="{{ url_for('quiz') if user else url_for('login') }}"><span class="feature-icon blue">▤</span><h3>Smart Quiz</h3><p>Test your understanding with topic-based multiple-choice practice and instant feedback.</p><b>Practice now →</b></a>
+<a class="feature-card" href="{{ url_for('viva') if user else url_for('login') }}"><span class="feature-icon orange">◉</span><h3>Viva Examiner</h3><p>Prepare for oral exams with structured questions and practice feedback.</p><b>Prepare for viva →</b></a>
+<a class="feature-card" href="{{ url_for('planner') if user else url_for('login') }}"><span class="feature-icon green">▦</span><h3>Study Planner</h3><p>Organise goals, review your timetable and build consistent study habits.</p><b>Plan my week →</b></a>
+</div>
+<div class="two-col section-gap">
+  <section class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR CURRICULUM</span><h3>Learning pathways</h3></div><a class="text-link" href="{{ url_for('progress') if user else url_for('login') }}">View all →</a></div>
+  {% for s in subjects %}<div class="subject-line"><span class="subject-bullet">{{ loop.index }}</span><div class="subject-info"><b>{{ s.name }}</b><small>{{ s.topics or 'Explore subject topics' }}</small></div><span class="pill">Course</span></div>{% else %}<p class="empty">Your course subjects will appear here when the administrator adds them.</p>{% endfor %}</section>
+  <section class="panel"><div class="panel-heading"><div><span class="eyebrow">CAMPUS UPDATES</span><h3>Announcements</h3></div></div>
+  {% for a in announcements %}<div class="announcement"><b>{{ a.title }}</b><p>{{ a.body }}</p><small>{{ a.created_at[:10] }}</small></div>{% else %}<p class="empty">No announcements yet.</p>{% endfor %}
+  <div class="panel-heading timetable-title"><div><span class="eyebrow">WEEKLY ROUTINE</span><h3>Timetable preview</h3></div></div>
+  {% for slot in slots %}<div class="mini-slot"><b>{{ slot.day[:3] }}</b><span>{{ slot.subject }}</span><small>{{ slot.start }}–{{ slot.end }}</small></div>{% else %}<p class="empty">No timetable entries yet.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}
